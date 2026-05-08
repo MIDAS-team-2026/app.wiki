@@ -1,7 +1,3 @@
-요청하신 대로 숫자 목차 대신 마크다운 해시태그(`#`)를 사용하여 위키(Wiki)나 문서에 바로 활용하기 좋게 다시 정리해 드립니다.
-
----
-
 # AI 기반 인지 건강 관리 시스템 API 명세서
 
 ## 공통 응답 규격 (ApiResponse)
@@ -208,3 +204,57 @@
 }
 
 ```
+
+---
+
+
+---
+
+## 음성 (Voice) API
+
+### [POST] 음성 답변 파일 업로드
+
+* **URL:** `/api/voice/upload`
+* **Request Parameters**
+
+| 명칭 | 변수명 | 설명 |
+| --- | --- | --- |
+| 음성 파일 | `file` | 환자의 답변이 녹음된 음성 파일 (`.wav`, `.mp3` 등) |
+
+* **Response (SUCCESS)**
+
+```json
+{
+  "code": 200,
+  "message": "Success",
+  "data": "https://cognitive-storage-2026.s3.ap-northeast-2.amazonaws.com/uuid_voice_sample.wav"
+}
+
+```
+
+* **Response (FAIL - 파일이 비어있는 경우)**
+
+```json
+{
+  "code": 400,
+  "message": "파일이 비어있습니다.",
+  "data": null
+}
+
+```
+
+* **Response (FAIL - 서버 및 S3 업로드 오류)**
+
+```json
+{
+  "code": 500,
+  "message": "파일 업로드 중 오류가 발생했습니다: [에러 메시지]",
+  "data": null
+}
+
+```
+
+> **참고:** 업로드된 파일은 S3 버킷에 저장 및 반환된 URL은 추후 AI 분석 서버에 전달하여 분석을 요청할 때 사용
+
+---
+
