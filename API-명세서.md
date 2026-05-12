@@ -93,6 +93,54 @@
 
 ```
 
+### [POST] 보호자-환자 연동
+
+* **URL:** `/api/auth/link`
+* **Request Body**
+
+```json
+{
+  "protectorId": 10,
+  "patientCode": "A1B2C3D4"
+}
+
+```
+
+> **patientCode :** 환자 가입 시 발급된 8자리 고유 코드
+
+* **Response (SUCCESS)**
+
+```json
+{
+  "code": 200,
+  "message": "Success",
+  "data": null
+}
+
+```
+
+* **Response (FAIL - 존재하지 않는 코드)**
+
+```json
+{
+  "code": 400,
+  "message": "존재하지 않는 환자 코드입니다.",
+  "data": null
+}
+
+```
+
+* **Response (FAIL - 권한 부족)**
+
+```json
+{
+  "code": 400,
+  "message": "보호자 계정만 환자를 등록할 수 있습니다.",
+  "data": null
+}
+
+```
+
 ---
 
 ## 위치 정보 (Location) API
