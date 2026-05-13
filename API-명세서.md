@@ -282,9 +282,14 @@
 
 ```json
 {
-  "code": 200,
-  "message": "Success",
-  "data": "https://cognitive-storage-2026.s3.ap-northeast-2.amazonaws.com/uuid_voice_sample.wav"
+    "code": 200,
+    "message": "Success",
+    "data": {
+        "audioRecordId": 3,
+        "audioFilePath": "https://cognitive-storage.s3.amazonaws.com/81dbb9b6-1a60-41b5-a186-72ac1baf3eac.wav",
+        "turnOrder": 3,
+        "recordedAt": "2026-05-13T16:52:33.0896059"
+    }
 }
 
 ```
