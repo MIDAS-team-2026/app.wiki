@@ -18,17 +18,17 @@
 ### [POST] 회원가입
 
 * **URL:** `/api/auth/signup`
-* **설명:** 새로운 사용자를 등록합니다. 비밀번호는 서버 저장 시 BCrypt로 암호화됩니다.
+* **설명:** 새로운 사용자를 등록합니다.
 * **Request Body**
 
 ```json
 {
-  "email": "user5@example.com",
+  "email": "test12345@example.com",
   "password": "password123",
-  "name": "홍길동",
+  "name": "가나다",
   "role": "PATIENT",
-  "ageGroup": 3,
-  "gender": 1
+  "ageGroup": 20,
+  "gender": 0
 }
 ```
 
@@ -36,18 +36,24 @@
 
 * **Response (SUCCESS)**
 
-```json
+```JSON
 {
   "code": 200,
-  "message": "회원가입이 완료되었습니다.",
+  "message": "Success",
   "data": {
-    "id": 5,
-    "email": "user5@example.com",
-    "name": "홍길동",
+    "id": 4,
+    "email": "test12345@example.com",
+    "name": "가나다",
     "role": "PATIENT",
-    "ageGroup": 3,
-    "gender": 1,
-    "createdAt": "2026-05-09T01:26:00"
+    "patientCode": "BFF5A6DF",
+    "connectedUserId": null,
+    "targetPatient": null,
+    "protectors": [],
+    "ageGroup": "20",
+    "gender": "0",
+    "createdAt": "2026-05-13T15:35:44.7884833",
+    "chatSessions": [],
+    "recallQuestions": []
   }
 }
 ```
@@ -69,19 +75,17 @@
 
 * **Response (SUCCESS)**
 
-> **참고:** `UserResponseDTO` 규격에 맞춰 비밀번호를 제외한 정보와 JWT 토큰을 반환합니다.
+> **참고:** `LoginDTO` 규격에 맞춰 비밀번호를 제외한 정보와 JWT 토큰을 반환합니다.
 
 ```json
 {
-  "code": 200,
-  "message": "로그인 성공",
-  "data": {
-    "id": 5,
-    "email": "user5@example.com",
-    "name": "홍길동",
-    "role": "PATIENT",
-    "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI..."
-  }
+    "code": 200,
+    "message": "Success",
+    "data": {
+        "email": "test12345@example.com",
+        "token": "eyJhbGciOiJIUzI1N...",
+        "role": "PATIENT"
+    }
 }
 ```
 
@@ -102,7 +106,7 @@
 ### [POST] 보호자-환자 연동
 
 * **URL:** `/api/auth/link`
-* **설명:** 보호자가 환자의 8자리 고유 코드를 입력하여 두 계정을 연결합니다. 성공 시 양측의 `connectedUserId`가 업데이트됩니다.
+* **설명:** 보호자가 환자의 8자리 난수 코드를 입력하여 두 계정을 연결합니다. 성공 시 양측의 `connectedUserId`가 업데이트됩니다.
 * **Request Body**
 
 ```json
@@ -119,7 +123,7 @@
 ```json
 {
   "code": 200,
-  "message": "환자 연동이 완료되었습니다.",
+  "message": "Success",
   "data": null
 }
 ```
