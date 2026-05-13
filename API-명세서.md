@@ -18,6 +18,7 @@
 ### [POST] 회원가입
 
 * **URL:** `/api/auth/signup`
+* **설명:** 새로운 사용자를 등록합니다. 비밀번호는 서버 저장 시 BCrypt로 암호화됩니다.
 * **Request Body**
 
 ```json
@@ -29,7 +30,6 @@
   "ageGroup": 3,
   "gender": 1
 }
-
 ```
 
 > **보호자의 role :** PROTECTOR
@@ -39,7 +39,7 @@
 ```json
 {
   "code": 200,
-  "message": "Success",
+  "message": "회원가입이 완료되었습니다.",
   "data": {
     "id": 5,
     "email": "user5@example.com",
@@ -50,12 +50,14 @@
     "createdAt": "2026-05-09T01:26:00"
   }
 }
-
 ```
+
+---
 
 ### [POST] 로그인
 
 * **URL:** `/api/auth/login`
+* **설명:** 아이디와 비밀번호를 확인하고 접근 권한 증명인 JWT 토큰을 발급합니다.
 * **Request Body**
 
 ```json
@@ -63,39 +65,44 @@
   "email": "user5@example.com",
   "password": "password123"
 }
-
 ```
 
 * **Response (SUCCESS)**
 
+> **참고:** `UserResponseDTO` 규격에 맞춰 비밀번호를 제외한 정보와 JWT 토큰을 반환합니다.
+
 ```json
 {
   "code": 200,
-  "message": "Success",
+  "message": "로그인 성공",
   "data": {
     "id": 5,
     "email": "user5@example.com",
     "name": "홍길동",
-    "role": "PATIENT"
+    "role": "PATIENT",
+    "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI..."
   }
 }
-
 ```
 
 * **Response (FAIL)**
 
+> **참고:** 전역 예외 처리를 통해 아이디가 없거나 비밀번호가 틀린 경우 `401 Unauthorized` 에러로 변환하여 응답합니다.
+
 ```json
 {
   "code": 401,
-  "message": "아이디 또는 비밀번호가 틀렸습니다.",
+  "message": "아이디 또는 비밀번호가 일치하지 않습니다.",
   "data": null
 }
-
 ```
+
+---
 
 ### [POST] 보호자-환자 연동
 
 * **URL:** `/api/auth/link`
+* **설명:** 보호자가 환자의 8자리 고유 코드를 입력하여 두 계정을 연결합니다. 성공 시 양측의 `connectedUserId`가 업데이트됩니다.
 * **Request Body**
 
 ```json
@@ -103,7 +110,6 @@
   "protectorId": 10,
   "patientCode": "A1B2C3D4"
 }
-
 ```
 
 > **patientCode :** 환자 가입 시 발급된 8자리 고유 코드
@@ -113,10 +119,9 @@
 ```json
 {
   "code": 200,
-  "message": "Success",
+  "message": "환자 연동이 완료되었습니다.",
   "data": null
 }
-
 ```
 
 * **Response (FAIL - 존재하지 않는 코드)**
@@ -124,10 +129,9 @@
 ```json
 {
   "code": 400,
-  "message": "존재하지 않는 환자 코드입니다.",
+  "message": "유효하지 않은 환자 코드입니다. 다시 확인해주세요.",
   "data": null
 }
-
 ```
 
 * **Response (FAIL - 권한 부족)**
@@ -138,7 +142,6 @@
   "message": "보호자 계정만 환자를 등록할 수 있습니다.",
   "data": null
 }
-
 ```
 
 ---
