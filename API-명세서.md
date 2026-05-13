@@ -275,6 +275,8 @@
 | 명칭 | 변수명 | 설명 |
 | --- | --- | --- |
 | 음성 파일 | `file` | 환자의 답변이 녹음된 음성 파일 (`.wav`, `.mp3` 등) |
+| sessionId | Text | - |
+| userId | Text | - |
 
 * **Response (SUCCESS)**
 
