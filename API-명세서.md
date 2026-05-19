@@ -23,7 +23,7 @@
 
 ```json
 {
-  "email": "test12345@example.com",
+  "phone": "010-0000-0000",
   "password": "password123",
   "name": "가나다",
   "role": "PATIENT",
@@ -42,7 +42,7 @@
   "message": "Success",
   "data": {
     "id": 4,
-    "email": "test12345@example.com",
+    "phone" : "010-0000-0000",
     "name": "가나다",
     "role": "PATIENT",
     "patientCode": "BFF5A6DF",
