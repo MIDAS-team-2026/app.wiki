@@ -68,7 +68,7 @@
 
 ```json
 {
-  "email": "user5@example.com",
+  "phone": "010-0000-0000",
   "password": "password123"
 }
 ```
@@ -82,7 +82,7 @@
     "code": 200,
     "message": "Success",
     "data": {
-        "email": "test12345@example.com",
+        "phone": "010-0000-0000",
         "token": "eyJhbGciOiJIUzI1N...",
         "role": "PATIENT"
     }
