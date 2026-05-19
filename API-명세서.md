@@ -317,3 +317,111 @@
 
 ---
 
+## 대화 세션 생성
+
+### [POST] 대화 세션 생성
+
+* **URL:** `/api/chat/session/start?userId=1`
+* **Response (SUCCESS)**
+
+```json
+{
+    "code": 200,
+    "message": "Success",
+    "data": 1
+}
+
+```
+
+---
+
+## AI 분석 (AI Analysis) API
+
+### [POST] 발화별 분석 결과 수신
+
+* **URL:** `/api/ai/analysis/record`
+* **설명:** 발화별 분석 결과(음성 및 텍스트 특징)를 수신하여 녹음 기록을 업데이트합니다.
+* **Request Body**
+
+```json
+{
+  "recordId": 1,
+  "transcriptText": "오늘 아침에 된장찌개를 먹었어요."
+}
+
+```
+
+* **Response (SUCCESS)**
+
+```json
+{
+  "code": 200,
+  "message": "Success",
+  "data": null
+}
+
+```
+
+---
+
+### [POST] 회상 분석 결과 수신
+
+* **URL:** `/api/ai/analysis/recall`
+* **설명:** 과거 및 현재의 녹음 기록을 비교한 회상 분석 결과(유사도, 키워드 점수 등)를 수신하고 저장합니다.
+* **Request Body**
+
+```json
+{
+  "recallQuestionId": 10,
+  "pastRecordId": 1,
+  "currentRecordId": 2,
+  "similarityScore": 85.5,
+  "keywordScore": 90.0,
+  "finalRecallScore": 87.5
+}
+
+```
+
+* **Response (SUCCESS)**
+
+```json
+{
+  "code": 200,
+  "message": "Success",
+  "data": null
+}
+
+```
+
+---
+
+### [POST] 최종 위험도 결과 수신
+
+* **URL:** `/api/ai/analysis/risk`
+* **설명:** 채팅 세션의 최종 인지 건강 위험도 분석 결과를 수신하고 저장합니다.
+* **Request Body**
+
+```json
+{
+  "sessionId": 1,
+  "speechScore": 65.0,
+  "textScore": 72.5,
+  "recallScore": 80.0,
+  "finalRiskScore": 75.5,
+  "riskLevel": "위험"
+}
+
+```
+
+> **알림 로직 :** `finalRiskScore`가 70점 이상일 경우, 등록된 보호자들에게 위험 알림(Push 등)이 자동으로 발송됩니다.
+
+* **Response (SUCCESS)**
+
+```json
+{
+  "code": 200,
+  "message": "Success",
+  "data": null
+}
+
+```
