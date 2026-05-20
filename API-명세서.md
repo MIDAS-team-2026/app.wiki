@@ -23,7 +23,7 @@
 
 ```json
 {
-  "phone": "010-0000-0000",
+  "phone": "01000000000",
   "password": "password123",
   "name": "가나다",
   "role": "PATIENT",
@@ -42,7 +42,7 @@
   "message": "Success",
   "data": {
     "id": 4,
-    "phone" : "010-0000-0000",
+    "phone" : "01000000000",
     "name": "가나다",
     "role": "PATIENT",
     "patientCode": "BFF5A6DF",
@@ -68,7 +68,7 @@
 
 ```json
 {
-  "phone": "010-0000-0000",
+  "phone": "01000000000",
   "password": "password123"
 }
 ```
