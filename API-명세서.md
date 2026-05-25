@@ -266,6 +266,70 @@
 
 ```
 
+## 회상 질문 (Recall Question) API
+
+### [GET] 사용자별 회상 질문 목록 조회
+
+* **URL:** `/questions/{userId}`
+* **설명:** 특정 사용자(환자)에게 할당된 맞춤형 회상 질문 목록과 메타데이터(질문 유형, 카테고리, 키워드 등)를 조회합니다.
+* **Path Variable**
+* `userId`: 질문 목록을 조회할 사용자의 고유 ID (Integer)
+
+
+* **Response (SUCCESS)**
+
+```json
+[
+  {
+    "questionId": 10,
+    "questionText": "어제 저녁으로 무엇을 드셨나요?",
+    "questionType": "RECENT_MEMORY",
+    "category": "식사",
+    "keywords": ["된장찌개", "밥", "김치"]
+  },
+  {
+    "questionId": 11,
+    "questionText": "가장 친한 친구의 이름은 무엇인가요?",
+    "questionType": "LONG_TERM_MEMORY",
+    "category": "인물",
+    "keywords": ["김철수", "철수"]
+  }
+]
+
+```
+
+---
+
+### [PUT] 회상 질문 메타데이터 수정
+
+* **URL:** `/{id}` *(참고: 컨트롤러 경로 매핑에 따라 `/questions/{id}` 일 수 있음)*
+* **설명:** 특정 회상 질문에 대한 질문 유형, 기대하는 답변, 정답 판단을 위한 키워드 배열을 수정 및 업데이트합니다.
+* **Path Variable**
+* `id`: 수정할 회상 질문의 고유 ID (Long)
+
+
+* **Request Body**
+
+```json
+{
+  "questionType": "RECENT_MEMORY",
+  "expectedAnswer": "어제 저녁은 된장찌개를 먹었습니다.",
+  "keywords": [
+    "된장찌개",
+    "저녁",
+    "식사"
+  ]
+}
+
+```
+
+* **Response (SUCCESS)**
+
+```json
+"질문 메타데이터가 성공적으로 업데이트되었습니다."
+
+```
+
 ---
 
 ## 음성 (Voice) API
