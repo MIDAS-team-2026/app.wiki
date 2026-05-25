@@ -196,6 +196,8 @@
 
 ```
 
+---
+
 ### [GET] 실시간 최신 위치 조회 (보호자용)
 
 * **URL:** `/api/location/current/{userId}`
@@ -225,6 +227,8 @@
 
 ```
 
+---
+
 ### [GET] 일일 이동 동선 리포트 조회 (보호자용)
 
 * **URL:** `/api/location/route/{userId}?date={YYYY-MM-DD}`
@@ -245,6 +249,8 @@
 ```
 
 > **참고:** 해당 날짜에 데이터가 없으면 `data`에 빈 배열 `[]`이 반환
+
+---
 
 ### [GET] 안심구역 이탈 여부 확인
 
@@ -271,7 +277,7 @@
 
 | 명칭 | 변수명 | 설명 |
 | --- | --- | --- |
-| 음성 파일 | `file` | 환자의 답변이 녹음된 음성 파일 (`.wav`, `.mp3` 등) |
+| 음성 파일 | `file` | 환자의 답변이 녹음된 음성 파일 (`.wav) |
 | sessionId | Text | - |
 | userId | Text | - |
 
@@ -314,6 +320,69 @@
 ```
 
 > **참고:** 업로드된 파일은 S3 버킷에 저장 및 반환된 URL은 추후 AI 분석 서버에 전달하여 분석을 요청할 때 사용
+
+---
+
+### [POST] STT 결과 업데이트
+
+* **URL:** `/stt`
+* **설명:** STT(Speech-to-Text) 분석 결과로 변환된 텍스트를 특정 오디오 녹음 기록(`AudioRecord`)에 반영 및 업데이트합니다.
+* **Request Body**
+
+```json
+{
+  "recordId": 1,
+  "transcriptText": "오늘 날씨가 참 좋아서 산책을 다녀왔어."
+}
+
+```
+
+* **Response (SUCCESS)**
+
+```json
+{
+  "code": 200,
+  "message": "Success",
+  "data": null
+}
+
+```
+
+> **참고:** 필수 파라미터(`recordId`, `transcriptText`) 누락 시 **400 Bad Request**가 반환되며, 존재하지 않는 `recordId`일 경우 **404 Not Found**가 반환됩니다.
+
+---
+
+### [GET] 세션별 녹음 기록 조회
+
+* **URL:** `/session/{sessionId}/records`
+* **설명:** 특정 채팅 세션에서 발생한 모든 음성 녹음 기록 목록(STT 변환 텍스트, 오디오 파일 경로, 답변 역할 등)을 조회합니다.
+* **Path Variable**
+* `sessionId`: 녹음 기록을 조회할 세션의 고유 ID (Long)
+
+
+* **Response (SUCCESS)**
+
+```json
+[
+  {
+    "recordId": 1,
+    "transcriptText": "어제는 친구를 만나서 점심을 먹었어.",
+    "audioFilePath": "https://bucket-name.s3.region.amazonaws.com/audio/session_1/record_1.wav",
+    "answerRole": "INITIAL",
+    "recallQuestionId": null
+  },
+  {
+    "recordId": 2,
+    "transcriptText": "친구랑 김치찌개를 먹었지.",
+    "audioFilePath": "https://bucket-name.s3.region.amazonaws.com/audio/session_1/record_2.wav",
+    "answerRole": "RECALL",
+    "recallQuestionId": 10
+  }
+]
+
+```
+
+> **참고:** `answerRole`은 해당 녹음의 성격을 구분하며, 일반 초기 답변인 경우 `INITIAL`, 특정 회상 질문에 대한 답변인 경우 `RECALL`로 표시됩니다. `RECALL`인 경우 연관된 `recallQuestionId`가 함께 반환됩니다.
 
 ---
 
@@ -362,8 +431,6 @@
 
 ```
 
----
-
 ### [POST] 회상 분석 결과 수신
 
 * **URL:** `/api/ai/analysis/recall`
@@ -395,8 +462,6 @@
 
 > **참고:** 첫 질문 시 `pastRecordId` - 0 or `null`
 
----
-
 ### [POST] 최종 위험도 결과 수신
 
 * **URL:** `/api/ai/analysis/risk`
@@ -427,3 +492,57 @@
 }
 
 ```
+
+---
+
+### [GET] 세션 분석 요약 조회
+
+* **URL:** `/api/ai/session/{sessionId}/summary`
+* **설명:** 특정 채팅 세션의 최종 인지 건강 위험도 및 영역별(음성, 텍스트, 회상) 분석 점수 요약을 조회합니다.
+* **Path Variable**
+* `sessionId`: 요약 정보를 조회할 세션의 고유 ID (Long)
+
+
+* **Response (SUCCESS)**
+
+```json
+{
+  "code": 200,
+  "message": "Success",
+  "data": {
+    "sessionId": 1,
+    "finalRiskScore": 75.5,
+    "riskLevel": "위험",
+    "speechScore": 65.0,
+    "textScore": 72.5,
+    "recallScore": 80.0,
+    "analyzedAt": "2026-05-26T01:26:23"
+  }
+}
+
+```
+
+> **참고:** `analyzedAt`은 해당 세션의 분석이 완료된 최종 시각을 의미합니다.
+
+---
+
+### [POST] 채팅 세션 종료 및 분석 트리거
+
+* **URL:** `/api/ai/chat/session/{sessionId}/complete`
+* **설명:** 진행 중인 채팅 세션을 종료 상태로 변경하고, AI 분석을 위한 배치(Batch) 작업을 즉시 트리거합니다.
+* **Path Variable**
+* `sessionId`: 종료 및 분석을 진행할 세션의 고유 ID (Long)
+
+
+* **Response (SUCCESS)**
+
+```json
+{
+  "code": 200,
+  "message": "Success",
+  "data": "세션이 성공적으로 종료되었으며 분석 트리거가 완료되었습니다."
+}
+
+```
+
+> **알림 로직:** 세션 종료와 동시에 백그라운드에서 `completeSessionAndTriggerBatch`가 실행되어 비동기적으로 대화 기록에 대한 AI 분석이 시작됩니다.
