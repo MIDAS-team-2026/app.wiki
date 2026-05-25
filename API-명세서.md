@@ -270,7 +270,7 @@
 
 ### [GET] 사용자별 회상 질문 목록 조회
 
-* **URL:** `/questions/{userId}`
+* **URL:** `api/recall/questions/{userId}`
 * **설명:** 특정 사용자(환자)에게 할당된 맞춤형 회상 질문 목록과 메타데이터(질문 유형, 카테고리, 키워드 등)를 조회합니다.
 * **Path Variable**
 * `userId`: 질문 목록을 조회할 사용자의 고유 ID (Integer)
@@ -281,18 +281,11 @@
 ```json
 [
   {
-    "questionId": 10,
-    "questionText": "어제 저녁으로 무엇을 드셨나요?",
-    "questionType": "RECENT_MEMORY",
-    "category": "식사",
-    "keywords": ["된장찌개", "밥", "김치"]
-  },
-  {
-    "questionId": 11,
-    "questionText": "가장 친한 친구의 이름은 무엇인가요?",
-    "questionType": "LONG_TERM_MEMORY",
-    "category": "인물",
-    "keywords": ["김철수", "철수"]
+    "questionId": 1,
+    "questionText": "고향은 어디인가요?",
+    "questionType": "DEFAULT",
+    "category": "기본정보",
+    "keywords": []
   }
 ]
 
@@ -302,7 +295,7 @@
 
 ### [PUT] 회상 질문 메타데이터 수정
 
-* **URL:** `/{id}` *(참고: 컨트롤러 경로 매핑에 따라 `/questions/{id}` 일 수 있음)*
+* **URL:** `api/recall/{id}` *(참고: 컨트롤러 경로 매핑에 따라 `/questions/{id}` 일 수 있음)*
 * **설명:** 특정 회상 질문에 대한 질문 유형, 기대하는 답변, 정답 판단을 위한 키워드 배열을 수정 및 업데이트합니다.
 * **Path Variable**
 * `id`: 수정할 회상 질문의 고유 ID (Long)
@@ -351,14 +344,14 @@
 
 ```json
 {
-    "code": 200,
-    "message": "Success",
-    "data": {
-        "audioRecordId": 3,
-        "audioFilePath": "https://cognitive-storage.s3.amazonaws.com/81dbb9b6-1a60-41b5-a186-72ac1baf3eac.wav",
-        "turnOrder": 3,
-        "recordedAt": "2026-05-13T16:52:33.0896059"
-    }
+  "code": 200,
+  "message": "Success",
+  "data": {
+    "audioRecordId": 123,
+    "audioFilePath": "https://midas-s3-bucket/xxx.wav",
+    "turnOrder": 1,
+    "recordedAt": "2026-05-23T10:00:00"
+  }
 }
 
 ```
@@ -391,7 +384,7 @@
 
 ### [POST] STT 결과 업데이트
 
-* **URL:** `/stt`
+* **URL:** `/api/voice/stt`
 * **설명:** STT(Speech-to-Text) 분석 결과로 변환된 텍스트를 특정 오디오 녹음 기록(`AudioRecord`)에 반영 및 업데이트합니다.
 * **Request Body**
 
@@ -420,7 +413,7 @@
 
 ### [GET] 세션별 녹음 기록 조회
 
-* **URL:** `/session/{sessionId}/records`
+* **URL:** `/api/voice/session/{sessionId}/records`
 * **설명:** 특정 채팅 세션에서 발생한 모든 음성 녹음 기록 목록(STT 변환 텍스트, 오디오 파일 경로, 답변 역할 등)을 조회합니다.
 * **Path Variable**
 * `sessionId`: 녹음 기록을 조회할 세션의 고유 ID (Long)
@@ -429,22 +422,19 @@
 * **Response (SUCCESS)**
 
 ```json
-[
-  {
-    "recordId": 1,
-    "transcriptText": "어제는 친구를 만나서 점심을 먹었어.",
-    "audioFilePath": "https://bucket-name.s3.region.amazonaws.com/audio/session_1/record_1.wav",
-    "answerRole": "INITIAL",
-    "recallQuestionId": null
-  },
-  {
-    "recordId": 2,
-    "transcriptText": "친구랑 김치찌개를 먹었지.",
-    "audioFilePath": "https://bucket-name.s3.region.amazonaws.com/audio/session_1/record_2.wav",
-    "answerRole": "RECALL",
-    "recallQuestionId": 10
-  }
-]
+{
+  "code": 200,
+  "message": "Success",
+  "data": [
+    {
+      "recordId": 123,
+      "transcriptText": "제 고향은 대구입니다.",
+      "audioFilePath": "https://midas-s3-bucket/xxx.wav",
+      "answerRole": "INITIAL",
+      "recallQuestionId": 1
+    }
+  ]
+}
 
 ```
 
